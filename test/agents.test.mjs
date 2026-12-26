@@ -1,0 +1,12 @@
+import assert from 'node:assert';import * as A from '../src/agents.js';
+assert.equal(A.AGENT_NAMES.length,11);
+assert.equal(A.budget(500).maxLoss,5);
+assert.equal(A.exit({price:100,target:110}).stop,99);
+assert.equal(A.timemachine(21,33).label,'TOO LOW');
+assert.equal(A.broker({t:'MSFT',verdict:'WAIT'},true).placed,false);
+assert.equal(A.broker({t:'MSFT',verdict:'BUY'},true).paper,true);
+assert.equal(A.alerts({t:'MSFT',price:440,stop:442}).level,'P1');
+assert.ok(A.rsi(Array.from({length:20},(_,i)=>100+i))>50);
+const out=A.runAll([{t:'MSFT',chg:1.4,price:466.63,entry:'456-461',stop:442,target:477,rsi:58,conf:72,win:44,need:18,verdict:'WAIT'}]);
+assert.equal(out[0].ticker,'MSFT');assert.equal(out[0].budget.maxLoss,5);
+console.log('agents.test: 11 agents OK');
